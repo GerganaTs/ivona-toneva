@@ -1,0 +1,1092 @@
+/* =========================================
+   ИВОНА ТОНЕВА - REFACTORED CSS
+   Professional Video Editor Portfolio
+   ========================================= */
+
+/* =========================================
+   1. ROOT VARIABLES & DESIGN TOKENS
+   ========================================= */
+:root {
+    /* Colors */
+    --primary-text: #1a1a1a;
+    --secondary-text: #666666;
+    --accent-color: #ff2fa4;
+    --accent-gradient: linear-gradient(135deg, #ff2fa4 0%, #bb277a 100%);
+    --bg-color: #f8f9fc;
+    --card-bg: #ffffff;
+    --glow-color: rgba(255, 47, 164, 0.15);
+    
+    /* Typography */
+    --font-main: 'Montserrat', sans-serif;
+    --font-weight-regular: 500;
+    --font-weight-bold: 600;
+    --font-weight-heavy: 700;
+    --font-weight-black: 800;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    --spacing-3xl: 6rem;
+    
+    /* Transitions */
+    --transition-fast: all 0.2s ease;
+    --transition-normal: all 0.3s ease;
+    --transition-slow: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 50px;
+    
+    /* Z-Index Scale */
+    --z-background: -1;
+    --z-content: 1;
+    --z-header: 1000;
+    --z-menu: 999;
+    --z-burger: 1001;
+    --z-modal: 9999;
+    
+    /* Breakpoints */
+    --bp-mobile: 480px;
+    --bp-tablet: 768px;
+    --bp-desktop: 1024px;
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--primary-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* =========================================
+   3. REUSABLE MIXINS & UTILITIES
+   ========================================= */
+
+/* Flexbox Utilities */
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Text Utilities */
+.text-center {
+    text-align: center;
+}
+
+.text-gradient {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Button Base */
+.btn-base {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    transition: var(--transition-normal);
+    font-size: 1rem;
+    display: inline-block;
+    border: none;
+    text-align: center;
+}
+
+/* =========================================
+   4. BACKGROUND & DECORATIVE ELEMENTS
+   ========================================= */
+.glow-bg {
+    position: fixed;
+    top: -10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, var(--glow-color) 0%, rgba(255,255,255,0) 70%);
+    z-index: var(--z-background);
+    pointer-events: none;
+}
+
+/* =========================================
+   5. HEADER & NAVIGATION
+   ========================================= */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: var(--z-header);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-weight: var(--font-weight-black);
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+.dot {
+    color: var(--accent-color);
+    font-size: 3rem;
+    line-height: 0;
+}
+
+/* --------- DESKTOP NAVIGATION --------- */
+.nav-desktop {
+    display: flex;
+}
+
+.nav-desktop ul {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-desktop a {
+    font-weight: var(--font-weight-regular);
+    font-size: 0.95rem;
+    transition: var(--transition-normal);
+    color: var(--secondary-text);
+    position: relative;
+}
+
+.nav-desktop a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.nav-desktop a:hover {
+    color: var(--accent-color);
+}
+
+.nav-desktop a:hover::after {
+    width: 100%;
+}
+
+.nav-btn {
+    padding: 0.6rem 1.5rem;
+    background: var(--primary-text);
+    color: #fff !important;
+    border-radius: var(--radius-full);
+    font-weight: var(--font-weight-bold);
+    transition: var(--transition-normal);
+}
+
+.nav-btn::after {
+    display: none;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --------- MOBILE BURGER MENU --------- */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: var(--z-burger);
+    transition: var(--transition-normal);
+}
+
+.burger-menu.active .burger-line:nth-child(1) {
+    transform: translateY(12px) rotate(45deg);
+}
+
+.burger-menu.active .burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active .burger-line:nth-child(3) {
+    transform: translateY(-12px) rotate(-45deg);
+}
+
+.burger-line {
+    width: 28px;
+    height: 3px;
+    background: var(--primary-text);
+    border-radius: 2px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --------- MOBILE NAVIGATION MENU --------- */
+.nav-mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 249, 252, 0.98) 100%);
+    backdrop-filter: blur(20px);
+    z-index: var(--z-menu);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    transition: var(--transition-slow);
+    display: none;
+    flex-direction: column;
+    padding-top: 120px;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.nav-mobile.active {
+    display: flex;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.nav-mobile ul {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.nav-mobile a {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-text);
+    transition: var(--transition-normal);
+    display: inline-block;
+    position: relative;
+}
+
+.nav-mobile a::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--accent-color);
+    transition: width 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.nav-mobile a:hover {
+    color: var(--accent-color);
+}
+
+.nav-mobile a:hover::before {
+    width: 100%;
+}
+
+.nav-btn-mobile {
+    padding: 12px 30px;
+    background: var(--accent-gradient);
+    color: #fff !important;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(255, 47, 164, 0.3);
+    transition: var(--transition-normal);
+}
+
+.nav-btn-mobile::before {
+    display: none;
+}
+
+.nav-btn-mobile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(255, 47, 164, 0.4);
+}
+
+/* =========================================
+   6. HERO SECTION
+   ========================================= */
+.hero {
+    min-height: 100vh;
+    padding: 8rem 5% 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Featured project spacing: ensure clear separation on all devices */
+.featured-project {
+    margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
+    padding-bottom: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+@media (max-width: 640px) {
+    .featured-project {
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.75rem;
+    }
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1400px;
+    gap: 20rem;
+}
+
+.hero-content {
+    flex: 0 1 550px;
+    max-width: 550px;
+    z-index: 2;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 47, 164, 0.08);
+    color: var(--accent-color);
+    border-radius: var(--radius-full);
+    font-weight: var(--font-weight-bold);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 47, 164, 0.2);
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    font-weight: var(--font-weight-black);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: -1.5px;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--secondary-text);
+    margin-bottom: var(--spacing-2xl);
+    max-width: 480px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    transition: var(--transition-normal);
+    font-size: 1rem;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--accent-gradient);
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(255, 47, 164, 0.3);
+    text-align: center;
+}
+
+/* Ensure centered content for primary buttons inside portfolio-more-wrap */
+.portfolio-more-wrap .btn-primary,
+#portfolioShowMoreBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 160px;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-text {
+    color: var(--primary-text);
+}
+
+/* =========================================
+   7. CAROUSEL (3D)
+   ========================================= */
+.carousel-scene {
+    width: 200px;
+    height: 355px;
+    perspective: 1000px;
+    position: relative;
+}
+
+.carousel {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: rotate 20s infinite linear;
+}
+
+.carousel:hover {
+    animation-play-state: paused;
+}
+
+.carousel-face {
+    position: absolute;
+    width: 200px;
+    height: 355px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 4px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-light);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition-normal);
+}
+
+.carousel-face video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.carousel-face:hover {
+    background: #fff;
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+/* 3D Carousel Positioning */
+.carousel-face:nth-child(1) { transform: rotateY(0deg) translateZ(380px); }
+.carousel-face:nth-child(2) { transform: rotateY(30deg) translateZ(380px); }
+.carousel-face:nth-child(3) { transform: rotateY(60deg) translateZ(380px); }
+.carousel-face:nth-child(4) { transform: rotateY(90deg) translateZ(380px); }
+.carousel-face:nth-child(5) { transform: rotateY(120deg) translateZ(380px); }
+.carousel-face:nth-child(6) { transform: rotateY(150deg) translateZ(380px); }
+.carousel-face:nth-child(7) { transform: rotateY(180deg) translateZ(380px); }
+.carousel-face:nth-child(8) { transform: rotateY(210deg) translateZ(380px); }
+.carousel-face:nth-child(9) { transform: rotateY(240deg) translateZ(380px); }
+.carousel-face:nth-child(10) { transform: rotateY(270deg) translateZ(380px); }
+.carousel-face:nth-child(11) { transform: rotateY(300deg) translateZ(380px); }
+.carousel-face:nth-child(12) { transform: rotateY(330deg) translateZ(380px); }
+
+@keyframes rotate {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-360deg); }
+}
+
+/* =========================================
+   8. SERVICES SECTION
+   ========================================= */
+.services {
+    background: #fff;
+    padding: var(--spacing-3xl) 5%;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+    font-weight: var(--font-weight-heavy);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: #fff;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-normal);
+    text-align: center;
+}
+
+.card-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--accent-gradient);
+    opacity: 0;
+    transition: var(--transition-normal);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 47, 164, 0.3);
+}
+
+.service-card:hover .card-glow {
+    opacity: 1;
+}
+
+.service-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.service-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.service-card p {
+    color: var(--secondary-text);
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   9. ABOUT SECTION
+   ========================================= */
+.about {
+    background: var(--bg-color);
+    padding: var(--spacing-3xl) 5%;
+}
+
+.about-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-text p {
+    font-size: 1.2rem;
+    color: var(--secondary-text);
+    margin-bottom: var(--spacing-md);
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: var(--spacing-2xl);
+}
+
+.stat-num {
+    display: block;
+    font-size: 3rem;
+    font-weight: var(--font-weight-black);
+    color: var(--accent-color);
+}
+
+.stat-label {
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-text);
+}
+
+/* =========================================
+   10. CONTACT SECTION
+   ========================================= */
+.contact {
+    padding: var(--spacing-3xl) 5%;
+    background: #fff;
+    text-align: center;
+}
+
+.contact-wrapper {
+    background: var(--primary-text);
+    color: #fff;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-wrapper .section-title {
+    color: #fff;
+    margin-bottom: var(--spacing-sm);
+}
+
+.contact-wrapper p {
+    opacity: 0.8;
+    font-size: 1.2rem;
+}
+
+.contact-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 47, 164, 0.3) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.contact-methods {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: var(--spacing-2xl);
+    flex-wrap: wrap;
+}
+
+.contact-btn {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 1.2rem;
+    transition: var(--transition-normal);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-btn:hover {
+    background: #fff;
+    color: var(--primary-text);
+}
+
+/* =========================================
+   11. FOOTER
+   ========================================= */
+footer {
+    text-align: center;
+    padding: var(--spacing-lg);
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    background: var(--bg-color);
+}
+
+/* =========================================
+   12. MODAL
+   ========================================= */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: var(--z-modal);
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    max-width: 90vh;
+    max-height: 90vh;
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #fff;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: var(--transition-normal);
+}
+
+.close-modal:hover {
+    color: var(--accent-color);
+}
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+   ========================================= */
+
+/* Tablet (1024px and below) */
+@media (max-width: 1024px) {
+    header {
+        padding: 1rem 4%;
+    }
+
+    .hero {
+        padding: 6rem 4% 3rem;
+    }
+
+    .hero-container {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        margin-bottom: 0;
+        padding: 0;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-group {
+        justify-content: center;
+    }
+
+    .carousel-scene {
+        transform: scale(0.75) !important;
+        margin-bottom: 1.5rem;
+        margin-top: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .services {
+        padding: 4rem 4%;
+    }
+
+    .services-grid {
+        gap: 1.5rem;
+    }
+
+    .service-card {
+        padding: 2rem 1.5rem;
+        border-radius: var(--radius-md);
+    }
+
+    .about {
+        padding: 4rem 4%;
+    }
+
+    .about-text p {
+        font-size: 1.1rem;
+    }
+
+    .contact {
+        padding: 4rem 4%;
+    }
+
+    .contact-wrapper {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .nav-desktop {
+        display: none;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    .nav-mobile ul {
+        gap: 25px;
+    }
+
+    .nav-mobile a {
+        font-size: 1.4rem;
+    }
+}
+
+/* Mobile (768px and below) */
+@media (max-width: 768px) {
+    header {
+        padding: 1rem 3%;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+    }
+
+    .nav-desktop {
+        display: none;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    .nav-mobile {
+        padding-top: 100px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .nav-mobile ul {
+        gap: 20px;
+    }
+
+    .nav-mobile a {
+        font-size: 1.3rem;
+    }
+
+    .nav-btn-mobile {
+        padding: 10px 25px;
+        font-size: 1.1rem;
+        margin-top: 15px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 6rem 4% 2rem;
+    }
+
+    .hero-container {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .hero-content {
+        padding: 0;
+        margin-left: 0;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+        width: 100%;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .carousel-scene {
+        transform: scale(0.55) !important;
+        margin-top: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .services {
+        padding: 3rem 4%;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .service-card {
+        padding: 1.5rem;
+        border-radius: var(--radius-md);
+    }
+
+    .service-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .about {
+        padding: 3rem 4%;
+    }
+
+    .about-text p {
+        font-size: 0.95rem;
+        margin-bottom: 1.2rem;
+        line-height: 1.6;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+
+    .stat-num {
+        font-size: 2.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+    }
+
+    .contact {
+        padding: 3rem 4%;
+    }
+
+    .contact-wrapper {
+        padding: 2rem 1.5rem;
+        border-radius: var(--radius-md);
+    }
+
+    .contact-wrapper .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .contact-wrapper p {
+        font-size: 1rem;
+    }
+
+    .contact-methods {
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .contact-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    footer {
+        padding: 1.5rem 3%;
+        font-size: 0.85rem;
+    }
+
+    .close-modal {
+        top: 15px;
+        right: 20px;
+        font-size: 2rem;
+    }
+
+    section {
+        overflow-x: hidden;
+    }
+}
+
+/* Extra Small (480px and below) */
+@media (max-width: 480px) {
+    header {
+        padding: 0.8rem 3%;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .badge {
+        font-size: 0.65rem;
+    }
+
+    .hero p {
+        font-size: 0.85rem;
+    }
+
+    .btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.85rem;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    .service-icon {
+        font-size: 2.5rem;
+    }
+
+    .service-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .nav-mobile a {
+        font-size: 1.1rem;
+    }
+
+    .stat-num {
+        font-size: 2rem;
+    }
+}
