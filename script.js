@@ -162,7 +162,10 @@ let visiblePortfolioCount = PORTFOLIO_BATCH_SIZE;
 
 // Portfolio items shown on the website; the featured video is handled separately above the grid
 const portfolioVideos = [
-    // New portfolio items (inserted under the premium featured video)
+    // Inserted right under the premium featured video
+    { tag: 'YouTube', video: 'https://www.youtube.com/embed/xNpI9YCT1Dw' },
+    { tag: 'YouTube', video: 'https://www.youtube.com/embed/lv5nCrz63_4' },
+
     { tag: 'YouTube', video: 'https://www.youtube.com/embed/302jYOBd_D4' },
     { tag: 'YouTube', video: 'https://www.youtube.com/embed/7EwsnH-UUe0' },
     { tag: 'YouTube', video: 'https://www.youtube.com/embed/uByLoGvMwWk' },
@@ -174,7 +177,7 @@ const portfolioVideos = [
 
     // Existing portfolio items (kept in original order)
     { tag: 'YouTube', video: 'https://www.youtube.com/embed/CnI0G0xr2YM' },
-        { tag: 'YouTube', video: 'https://www.youtube.com/embed/LtnMZfiLHGc' },
+    { tag: 'YouTube', video: 'https://www.youtube.com/embed/LtnMZfiLHGc' },
     { tag: 'YouTube', video: 'https://www.youtube.com/embed/CBO5B3-1XZs' }
 ];
 
@@ -561,16 +564,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Preload videos sequentially in the background: first 8, then the next set.
     preloadPortfolioVideosInOrder();
 
-    // Populate header carousel previews
+    // Populate header carousel previews with unique videos only (no wrap/duplicates)
     const carouselFaces = document.querySelectorAll('.carousel-face');
-    const availableCarouselItems = portfolioVideoItems.slice(0, carouselFaces.length);
-    const itemPool = availableCarouselItems.length > 0 ? availableCarouselItems : [];
+    const itemPool = portfolioVideoItems.slice(0, carouselFaces.length);
 
     carouselFaces.forEach((face, index) => {
         const img = face.querySelector('img');
         if (!img) return;
 
-        const item = itemPool[index % itemPool.length] || null;
+        const item = itemPool[index] || null;
         if (!item) {
             face.style.display = 'none';
             return;
