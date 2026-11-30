@@ -450,11 +450,18 @@
       ctx.fillRect(55 + i * bw, h * 0.73 - amp / 2, bw - 4, amp);
     }
 
+    const title = (v.badge && v.badge[lang]) || 'SHOWREEL 2026';
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 32px Syne, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText((v.badge && v.badge[lang]) || 'SHOWREEL 2026', w / 2, h * 0.42);
+    let titlePx = 32;
+    ctx.font = `800 ${titlePx}px Syne, sans-serif`;
+    const titleMax = w * 0.9;
+    while (titlePx > 16 && ctx.measureText(title).width > titleMax) {
+      titlePx -= 1;
+      ctx.font = `800 ${titlePx}px Syne, sans-serif`;
+    }
+    ctx.fillText(title, w / 2, h * 0.42);
 
     ctx.fillStyle = 'rgba(255,255,255,0.72)';
     ctx.font = '500 12px "JetBrains Mono", monospace';
