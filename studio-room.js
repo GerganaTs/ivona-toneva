@@ -1210,8 +1210,9 @@
   document.getElementById('lang-bg').addEventListener('click', () => setLang('bg'));
   document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
 
+
   // ------------------------------------------------------------------------
-  // 10. 60FPS ANIMATION LOOP (Exact Pixel-Clamped Camera Transform!)
+  // 11. 60FPS ANIMATION LOOP (Exact Pixel-Clamped Camera Transform!)
   // ------------------------------------------------------------------------
   const startTime = performance.now();
 
