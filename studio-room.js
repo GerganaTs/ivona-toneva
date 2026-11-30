@@ -21,7 +21,7 @@
   const TARGETS_DESKTOP = {
     entry:  { ox: 0.50,  oy: 0.50,  scale: 1.00, screenX: 0.50, screenY: 0.50, rx: 0,    ry: 0,    drawerSide: 'right' },
     center: { ox: 0.50,  oy: 0.50,  scale: 1.02, screenX: 0.50, screenY: 0.50, rx: 0,    ry: 0,    drawerSide: 'right' },
-    screen: { ox: 0.597, oy: 0.432, scale: 1.66, screenX: 0.34, screenY: 0.49, rx: 0.8,  ry: -1.6, drawerSide: 'right' },
+    screen: { ox: 0.598, oy: 0.433, scale: 1.66, screenX: 0.34, screenY: 0.49, rx: 0.8,  ry: -1.6, drawerSide: 'right' },
     camera: { ox: 0.195, oy: 0.450, scale: 1.78, screenX: 0.31, screenY: 0.50, rx: -0.6, ry: 2.8,  drawerSide: 'right' },
     desk:   { ox: 0.865, oy: 0.550, scale: 1.76, screenX: 0.69, screenY: 0.51, rx: -0.6, ry: -2.8, drawerSide: 'left'  },
     slate:  { ox: 0.275, oy: 0.720, scale: 1.92, screenX: 0.31, screenY: 0.51, rx: -1.0, ry: 2.6,  drawerSide: 'right' }
@@ -32,7 +32,7 @@
   const TARGETS_MOBILE = {
     entry:  { ox: 0.50,  oy: 0.50,  scale: 1.00, screenX: 0.50, screenY: 0.50, rx: 0, ry: 0, drawerSide: 'right' },
     center: { ox: 0.50,  oy: 0.50,  scale: 1.00, screenX: 0.50, screenY: 0.50, rx: 0, ry: 0, drawerSide: 'right' },
-    screen: { ox: 0.726, oy: 0.456, scale: 1.55, screenX: 0.50, screenY: 0.27, rx: 0, ry: 0, drawerSide: 'right' },
+    screen: { ox: 0.766, oy: 0.457, scale: 1.55, screenX: 0.50, screenY: 0.27, rx: 0, ry: 0, drawerSide: 'right' },
     camera: { ox: 0.210, oy: 0.450, scale: 1.78, screenX: 0.50, screenY: 0.28, rx: 0, ry: 0, drawerSide: 'right' },
     desk:   { ox: 0.880, oy: 0.555, scale: 1.78, screenX: 0.52, screenY: 0.28, rx: 0, ry: 0, drawerSide: 'right' },
     slate:  { ox: 0.275, oy: 0.630, scale: 1.94, screenX: 0.50, screenY: 0.28, rx: 0, ry: 0, drawerSide: 'right' }
@@ -71,7 +71,7 @@
       'mnav.camera': 'Услуги & Продукция',
       'mnav.cameraSub': 'Reels, TikTok, YouTube, Субтитри',
       'mnav.desk': 'За Ивона Тонева',
-      'mnav.deskSub': '1+ год. опит · 50+ проекта',
+      'mnav.deskSub': '2+ год. опит · 50+ проекта',
       'mnav.slate': 'Контакти & Запитване',
       'mnav.call': 'ОБАДИ СЕ ↗',
       'missing.title': 'Запази снимките на студиото до index.html',
@@ -109,7 +109,7 @@
       'mnav.camera': 'Services & Production',
       'mnav.cameraSub': 'Reels, TikTok, YouTube, Captions',
       'mnav.desk': 'About Ivona Toneva',
-      'mnav.deskSub': '1+ year exp · 50+ projects',
+      'mnav.deskSub': '2+ years exp · 50+ projects',
       'mnav.slate': 'Contact & Booking',
       'mnav.call': 'CALL NOW ↗',
       'missing.title': 'Place studio photos next to index.html',
@@ -253,6 +253,7 @@
     portalBgVideo: document.getElementById('portal-bg-video'),
     portalAtmo: document.getElementById('portal-atmo'),
     portalBack: document.getElementById('portal-back'),
+    portalClose: document.getElementById('portal-close'),
     portalPrev: document.getElementById('portal-prev'),
     portalNext: document.getElementById('portal-next'),
     portalFrame: document.getElementById('portal-frame'),
@@ -313,8 +314,48 @@
   let sheetSnap = 'half';
 
   function getTargetConfig(id) {
+    if (id === 'slate' && isMobile()) return mobileSlateTarget();
     const map = isMobile() ? TARGETS_MOBILE : TARGETS_DESKTOP;
     return map[id] || map.center;
+  }
+
+  // Mobile clapper: the phone number sits on the lower half of the board.
+  // Raise the zoom only while the whole board still fits between the header
+  // and the half sheet. A full sheet leaves no such gap, so contacts stay at half.
+  function mobileSlateTarget() {
+    const base = TARGETS_MOBILE.slate;
+    const vw = window.innerWidth || 390;
+    const vh = window.innerHeight || 844;
+    const W = dom.world.offsetWidth || vw;
+    const H = dom.world.offsetHeight || vw * (16 / 9);
+    if (!H || !vh) return base;
+
+    const hud = 76;
+    const dock = document.querySelector('.room-dock');
+    const dockH = dock ? dock.offsetHeight : 64;
+    const sheetTop = vh - dockH - vh * 0.42;
+    const bandBottom = sheetTop - 16;
+    if (bandBottom < hud + 90) return base;
+
+    const topF = 0.582;
+    const botF = 0.743;
+    let s = (vh - bandBottom) / ((1 - botF) * H);
+    const yTop = vh - (1 - topF) * H * s;
+    if (yTop < hud) s = (vh - hud) / ((1 - topF) * H);
+    s = Math.max(1.2, Math.min(s, 2.7));
+
+    const oy = (topF + botF) / 2;
+    const screenY = (vh - (1 - oy) * H * s) / vh;
+    return {
+      ox: 0.263,
+      oy,
+      scale: s,
+      screenX: 0.5,
+      screenY,
+      rx: 0,
+      ry: 0,
+      drawerSide: 'right'
+    };
   }
 
   function computeCameraPixels(cfg) {
@@ -451,8 +492,8 @@
     ctx.fill();
 
     const copy = lang === 'bg'
-      ? ['КЛИКНИ', 'ВЛЕЗ В СТАЯТА']
-      : ['CLICK', 'ENTER THE ROOM'];
+      ? ['КЛИКНИ ТУК', 'ВЛЕЗ В СТАЯТА']
+      : ['CLICK HERE', 'ENTER THE ROOM'];
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#f5f6fa';
@@ -478,7 +519,7 @@
   function loadVideoIntoPlayers(idx) {
     if (VIDEOS[idx]) activeVideoIdx = idx;
     dom.screenGlow.style.background = 'radial-gradient(circle, rgba(255, 90, 44, 0.22), transparent 70%)';
-    dom.mspBadge.textContent = lang === 'bg' ? 'КЛИКНИ · ВЛЕЗ В СТАЯТА' : 'CLICK · ENTER THE ROOM';
+    dom.mspBadge.textContent = lang === 'bg' ? 'КЛИКНИ ТУК · ВЛЕЗ В СТАЯТА' : 'CLICK HERE · ENTER THE ROOM';
     [dom.wallMp4, dom.mspMp4].forEach((el) => {
       el.pause();
       el.removeAttribute('src');
@@ -527,8 +568,8 @@
   }
 
   function screenDiveConfig() {
-    const ox = isMobile() ? 0.726 : 0.597;
-    const oy = isMobile() ? 0.456 : 0.432;
+    const ox = isMobile() ? 0.766 : 0.598;
+    const oy = isMobile() ? 0.457 : 0.433;
     return { ox, oy, scale: 3.4, screenX: 0.5, screenY: 0.5, rx: 0, ry: 0 };
   }
 
@@ -679,6 +720,7 @@
   }
 
   dom.portalBack.addEventListener('click', closePortal);
+  dom.portalClose.addEventListener('click', closePortal);
   dom.portalPrev.addEventListener('click', () => stepPortal(-1));
   dom.portalNext.addEventListener('click', () => stepPortal(1));
   dom.mspExpand.addEventListener('click', () => openPortal(activeVideoIdx));
@@ -854,7 +896,7 @@
           ? 'В света на бързото скролване имаш по-малко от 3 секунди, за да грабнеш вниманието. Моята работа не е просто да „сглобявам кадри“ — създавам ритъм, емоция и история, която алгоритмите обичат, а хората споделят.'
           : 'In a fast-scrolling feed you have under 3 seconds to grab attention. I build rhythm, emotion, and stories that algorithms push and people share.'}</p>
         <div class="stats-grid">
-          <div class="stat-box"><strong>1+</strong><span>${bg ? 'ГОДИНИ ОПИТ' : 'YEARS EXP'}</span></div>
+          <div class="stat-box"><strong>2+</strong><span>${bg ? 'ГОДИНИ ОПИТ' : 'YEARS EXP'}</span></div>
           <div class="stat-box"><strong>50+</strong><span>${bg ? 'УСПЕШНИ ПРОЕКТА' : 'PROJECTS'}</span></div>
           <div class="stat-box"><strong>&lt; 3s</strong><span>${bg ? 'ВИЗУАЛНА КУКА' : 'HOOK WINDOW'}</span></div>
           <div class="stat-box"><strong>24–48h</strong><span>${bg ? 'БЪРЗА ДОСТАВКА' : 'TURNAROUND'}</span></div>
@@ -879,6 +921,27 @@
           <div>
             <span class="cl-k">${bg ? 'ИМЕЙЛ // ЗАПИТВАНИЯ' : 'EMAIL // INQUIRIES'}</span>
             <span class="cl-v">ivonatoneva2006@gmail.com</span>
+          </div>
+          <span>↗</span>
+        </a>
+        <a class="contact-link" href="https://www.facebook.com/ivona.toneva.7" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="cl-k">${bg ? 'ФЕЙСБУК' : 'FACEBOOK'}</span>
+            <span class="cl-v">ivona.toneva.7</span>
+          </div>
+          <span>↗</span>
+        </a>
+        <a class="contact-link" href="https://www.instagram.com/ivonatoneva.official" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="cl-k">${bg ? 'ИНСТАГРАМ' : 'INSTAGRAM'}</span>
+            <span class="cl-v">ivonatoneva.official</span>
+          </div>
+          <span>↗</span>
+        </a>
+        <a class="contact-link" href="https://www.tiktok.com/@ivonatoneva.official" target="_blank" rel="noopener noreferrer">
+          <div>
+            <span class="cl-k">${bg ? 'ТИКТОК' : 'TIKTOK'}</span>
+            <span class="cl-v">@ivonatoneva.official</span>
           </div>
           <span>↗</span>
         </a>
@@ -1118,6 +1181,9 @@
     document.documentElement.lang = l;
     document.getElementById('lang-bg').classList.toggle('active', l === 'bg');
     document.getElementById('lang-en').classList.toggle('active', l === 'en');
+    if (dom.portalClose) {
+      dom.portalClose.setAttribute('aria-label', l === 'bg' ? 'Обратно в студиото' : 'Back to studio');
+    }
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.getAttribute('data-i18n');
       if (I18N[l][k]) el.textContent = I18N[l][k];

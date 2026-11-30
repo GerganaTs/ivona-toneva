@@ -138,17 +138,17 @@ html, body {
   to { opacity: 1; }
 }
 
-/* Inner glass only. Measured on studio-desktop.jpg, inset past the dark bezel. */
+/* Inner glass of studio-desktop.jpg, inside the black frame and the gray lip. */
 .wall-screen {
   position: absolute;
-  left: 47.07%;
-  top: 30.34%;
-  width: 25.28%;
-  height: 25.78%;
-  border-radius: 1px;
+  left: 47.00%;
+  top: 30.47%;
+  width: 25.56%;
+  height: 25.59%;
+  border-radius: 0;
   overflow: hidden;
   background: #06080d;
-  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
   cursor: pointer;
   z-index: 1;
 }
@@ -267,7 +267,7 @@ html, body {
   pointer-events: auto;
 }
 
-.hs-screen { left: 59.7%; top: 26.2%; }
+.hs-screen { left: 59.8%; top: 26.2%; }
 .hs-camera { left: 19.0%; top: 37.0%; }
 .hs-desk   { left: 86.0%; top: 39.0%; }
 .hs-slate  { left: 27.5%; top: 55.5%; }
@@ -902,6 +902,23 @@ html, body {
 }
 .portal-back:hover { border-color: var(--accent); color: var(--accent); }
 
+.portal-close {
+  position: absolute;
+  z-index: 5;
+  top: calc(18px + var(--safe-top));
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 10, 14, 0.55);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.portal-close:hover { border-color: var(--accent); color: var(--accent); }
+
 .portal-stage {
   position: relative;
   z-index: 4;
@@ -1038,12 +1055,13 @@ body.portal-lock .mobile-nav-drawer { pointer-events: none; }
     aspect-ratio: 9 / 16;
   }
 
-  /* Inner glass on studio-mobile.jpg. Right edge stops before the speaker. */
+  /* Inner glass on studio-mobile.jpg. The corner cut leaves the speaker in the photo. */
   .wall-screen {
-    left: 56.12%;
-    top: 37.47%;
-    width: 32.94%;
-    height: 16.34%;
+    left: 55.99%;
+    top: 37.37%;
+    width: 41.28%;
+    height: 16.66%;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 86% 75%, 86% 100%, 0% 100%);
   }
 
   .screen-glow {
@@ -1064,7 +1082,7 @@ body.portal-lock .mobile-nav-drawer { pointer-events: none; }
   .hb-slate  { left: 10%; top: 54%; width: 36%; height: 19%; }
 
   /* Portrait 9:16 Hotspot Positions */
-  .hs-screen { left: 72.6%; top: 34.2%; }
+  .hs-screen { left: 76.6%; top: 34.0%; }
   .hs-camera { left: 22.0%; top: 35.5%; }
   .hs-desk   { left: 82.0%; top: 60.0%; }
   .hs-slate  { left: 28.0%; top: 54.0%; }
