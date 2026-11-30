@@ -21,7 +21,7 @@
   const TARGETS_DESKTOP = {
     entry:  { ox: 0.50,  oy: 0.50,  scale: 1.00, screenX: 0.50, screenY: 0.50, rx: 0,    ry: 0,    drawerSide: 'right' },
     center: { ox: 0.50,  oy: 0.50,  scale: 1.02, screenX: 0.50, screenY: 0.50, rx: 0,    ry: 0,    drawerSide: 'right' },
-    screen: { ox: 0.588, oy: 0.434, scale: 1.66, screenX: 0.34, screenY: 0.49, rx: 0.8,  ry: -1.6, drawerSide: 'right' },
+    screen: { ox: 0.597, oy: 0.432, scale: 1.66, screenX: 0.34, screenY: 0.49, rx: 0.8,  ry: -1.6, drawerSide: 'right' },
     camera: { ox: 0.195, oy: 0.450, scale: 1.78, screenX: 0.31, screenY: 0.50, rx: -0.6, ry: 2.8,  drawerSide: 'right' },
     desk:   { ox: 0.865, oy: 0.550, scale: 1.76, screenX: 0.69, screenY: 0.51, rx: -0.6, ry: -2.8, drawerSide: 'left'  },
     slate:  { ox: 0.275, oy: 0.720, scale: 1.92, screenX: 0.31, screenY: 0.51, rx: -1.0, ry: 2.6,  drawerSide: 'right' }
@@ -31,8 +31,8 @@
   // Always centers the clicked object in the TOP OPEN HALF (screenY = 0.27) above the bottom sheet!
   const TARGETS_MOBILE = {
     entry:  { ox: 0.50,  oy: 0.50,  scale: 1.00, screenX: 0.50, screenY: 0.50, rx: 0, ry: 0, drawerSide: 'right' },
-    center: { ox: 0.50,  oy: 0.50,  scale: 1.02, screenX: 0.50, screenY: 0.50, rx: 0, ry: 0, drawerSide: 'right' },
-    screen: { ox: 0.652, oy: 0.446, scale: 1.55, screenX: 0.50, screenY: 0.27, rx: 0, ry: 0, drawerSide: 'right' },
+    center: { ox: 0.50,  oy: 0.50,  scale: 1.00, screenX: 0.50, screenY: 0.50, rx: 0, ry: 0, drawerSide: 'right' },
+    screen: { ox: 0.726, oy: 0.456, scale: 1.55, screenX: 0.50, screenY: 0.27, rx: 0, ry: 0, drawerSide: 'right' },
     camera: { ox: 0.210, oy: 0.450, scale: 1.78, screenX: 0.50, screenY: 0.28, rx: 0, ry: 0, drawerSide: 'right' },
     desk:   { ox: 0.880, oy: 0.555, scale: 1.78, screenX: 0.52, screenY: 0.28, rx: 0, ry: 0, drawerSide: 'right' },
     slate:  { ox: 0.275, oy: 0.630, scale: 1.94, screenX: 0.50, screenY: 0.28, rx: 0, ry: 0, drawerSide: 'right' }
@@ -309,6 +309,7 @@
   let entered = false;
   let currentStation = 'entry';
   let activeVideoIdx = 0;
+  let videoArmed = false;
   let sheetSnap = 'half';
 
   function getTargetConfig(id) {
@@ -376,8 +377,8 @@
   dom.mspIdleCanvas.height = 360;
 
   function drawReelCanvas(ctx, w, h, t) {
-    const v = VIDEOS[activeVideoIdx] || { badge: { bg: 'SHOWREEL 2026', en: 'SHOWREEL 2026' }, accent: '#ff5a2c' };
-    const accent = v.accent || '#ff5a2c';
+    const v = VIDEOS[0] || { badge: { bg: 'SHOWREEL 2026', en: 'SHOWREEL 2026' }, accent: '#ff5a2c' };
+    const accent = '#ff5a2c';
 
     const bg = ctx.createLinearGradient(0, 0, w, h);
     bg.addColorStop(0, '#070910');
@@ -418,7 +419,48 @@
     ctx.font = '500 12px "JetBrains Mono", monospace';
     const s = Math.floor(t) % 60;
     const f = Math.floor((t % 1) * 24);
-    ctx.fillText(`REC  00:0${activeVideoIdx + 1}:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}  //  IVONA TONEVA`, w / 2, h * 0.16);
+    ctx.fillText(`REC  00:0${Math.floor(t) % 9}:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}  //  IVONA TONEVA`, w / 2, h * 0.16);
+  }
+
+  function drawScreenPrompt(ctx, w, h, t) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#07080b';
+    ctx.fillRect(0, 0, w, h);
+
+    const pulse = reducedMotion ? 0.7 : (0.55 + 0.45 * Math.sin(t * 2.1));
+    const glow = ctx.createRadialGradient(w / 2, h * 0.4, 8, w / 2, h * 0.4, w * 0.42);
+    glow.addColorStop(0, `rgba(255, 90, 44, ${0.16 + pulse * 0.14})`);
+    glow.addColorStop(1, 'rgba(255, 90, 44, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h * 0.38;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 48 + pulse * 3, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255, 90, 44, ${0.55 + pulse * 0.4})`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(cx - 11, cy - 16);
+    ctx.lineTo(cx + 18, cy);
+    ctx.lineTo(cx - 11, cy + 16);
+    ctx.closePath();
+    ctx.fillStyle = '#f5f6fa';
+    ctx.fill();
+
+    const copy = lang === 'bg'
+      ? ['КЛИКНИ', 'ВЛЕЗ В СТАЯТА']
+      : ['CLICK', 'ENTER THE ROOM'];
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#f5f6fa';
+    ctx.font = '700 46px Syne, sans-serif';
+    ctx.fillText(copy[0], cx, h * 0.66);
+    ctx.fillStyle = `rgba(255, 90, 44, ${0.72 + pulse * 0.28})`;
+    ctx.font = '500 15px "JetBrains Mono", monospace';
+    ctx.fillText(copy[1], cx, h * 0.80);
   }
 
   function syncMobileStagePlayer() {
@@ -434,13 +476,9 @@
   }
 
   function loadVideoIntoPlayers(idx) {
-    activeVideoIdx = idx;
-    const v = VIDEOS[idx];
-    if (!v) return;
-
-    dom.screenGlow.style.background = `radial-gradient(circle, ${v.accent || '#ff5a2c'}40, transparent 70%)`;
-    dom.mspBadge.textContent = `${v.badge[lang]} · ${v.format}`;
-
+    if (VIDEOS[idx]) activeVideoIdx = idx;
+    dom.screenGlow.style.background = 'radial-gradient(circle, rgba(255, 90, 44, 0.22), transparent 70%)';
+    dom.mspBadge.textContent = lang === 'bg' ? 'КЛИКНИ · ВЛЕЗ В СТАЯТА' : 'CLICK · ENTER THE ROOM';
     [dom.wallMp4, dom.mspMp4].forEach((el) => {
       el.pause();
       el.removeAttribute('src');
@@ -450,33 +488,6 @@
       el.innerHTML = '';
       el.classList.add('hidden');
     });
-
-    const ytId = extractYouTubeId(v.youtube);
-    const isFileProtocol = window.location.protocol === 'file:';
-
-    const useMobilePlayer = isMobile() && currentStation === 'screen' && sheetSnap !== 'full';
-    const targetMp4 = useMobilePlayer ? dom.mspMp4 : dom.wallMp4;
-    const targetYt  = useMobilePlayer ? dom.mspYtSlot : dom.wallYtSlot;
-
-    if (v.mp4) {
-      targetMp4.src = v.mp4;
-      targetMp4.muted = !useMobilePlayer;
-      targetMp4.classList.remove('hidden');
-      targetMp4.play().catch(() => {
-        targetMp4.muted = true;
-        targetMp4.play().catch(() => {});
-      });
-    } else if (ytId && !isFileProtocol) {
-      const muteFlag = useMobilePlayer ? 0 : 1;
-      targetYt.innerHTML = `
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=${muteFlag}&loop=1&playlist=${ytId}&rel=0&modestbranding=1&playsinline=1"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-        ></iframe>`;
-      targetYt.classList.remove('hidden');
-    }
   }
 
   const portal = {
@@ -486,7 +497,8 @@
     to: null,
     hold: null,
     flashed: false,
-    videoIdx: 0
+    videoIdx: 0,
+    timer: 0
   };
   const portalCtx = dom.portalAtmo.getContext('2d');
   const portalMotes = Array.from({ length: 48 }, () => ({
@@ -515,8 +527,8 @@
   }
 
   function screenDiveConfig() {
-    const ox = isMobile() ? 0.6525 : 0.5875;
-    const oy = isMobile() ? 0.446 : 0.434;
+    const ox = isMobile() ? 0.726 : 0.597;
+    const oy = isMobile() ? 0.456 : 0.432;
     return { ox, oy, scale: 3.4, screenX: 0.5, screenY: 0.5, rx: 0, ry: 0 };
   }
 
@@ -592,12 +604,15 @@
   }
 
   function revealPortalRoom() {
-    mountPortalMedia(activeVideoIdx);
+    if (portal.phase === 'inside') return;
+    clearTimeout(portal.timer);
+    mountPortalMedia(portal.videoIdx);
     dom.portalAtmo.width = window.innerWidth;
     dom.portalAtmo.height = window.innerHeight;
     dom.portalRoom.classList.add('open');
     dom.portalRoom.setAttribute('aria-hidden', 'false');
     portal.phase = 'inside';
+    portal.hold = portal.to || portal.hold;
   }
 
   function openPortal(idx) {
@@ -623,10 +638,15 @@
     portal.flashed = false;
     portal.from = { tx: cam.cur.tx, ty: cam.cur.ty, scale: cam.cur.scale, rx: cam.cur.rx, ry: cam.cur.ry };
     portal.to = computeCameraPixels(screenDiveConfig());
+    clearTimeout(portal.timer);
+    portal.timer = setTimeout(() => {
+      if (portal.phase === 'dive') revealPortalRoom();
+    }, 560);
   }
 
   function closePortal() {
     if (portal.phase !== 'inside') return;
+    clearTimeout(portal.timer);
     const idx = Number.isInteger(portal.videoIdx) ? portal.videoIdx : activeVideoIdx;
     dom.portalPlayer.innerHTML = '';
     dom.portalBgVideo.pause();
@@ -758,36 +778,37 @@
     if (stationId === 'screen') {
       dom.drawerKicker.textContent = bg ? '01 // КИНО ЕКРАН · ПОРТФОЛИО' : '01 // CINEMA SCREEN · PORTFOLIO';
       const cards = VIDEOS.map((v, i) => `
-        <button class="vid-card ${i === activeVideoIdx ? 'active' : ''}" data-vidx="${i}">
+        <button class="vid-card ${videoArmed && i === activeVideoIdx ? 'active' : ''}" data-vidx="${i}">
           <div>
             <span class="vid-badge">${v.badge[lang]} · ${v.format}</span>
             <div class="vid-title">${v.title[lang]}</div>
             <div class="vid-desc">${v.desc[lang]}</div>
           </div>
-          <span class="vid-play-pill">${i === activeVideoIdx ? (bg ? 'АКТИВНО' : 'PLAYING') : '▶'}</span>
+          <span class="vid-play-pill">${videoArmed && i === activeVideoIdx ? (bg ? 'АКТИВНО' : 'PLAYING') : '▶'}</span>
         </button>
       `).join('');
 
       dom.drawerContent.innerHTML = `
         <h2 class="dr-h2">${bg ? 'Видеа, които спират скролването' : 'Videos That Stop The Scroll'}</h2>
         <p class="dr-p">${bg
-          ? 'Избери клип — видеото се пуска директно на екрана, без да се скрива.'
-          : 'Pick any clip — it plays directly on the screen without ever being hidden.'}</p>
+          ? 'Избери клип — камерата влиза през екрана в стаята на видеото.'
+          : 'Pick a clip — the camera dives through the screen into that video’s room.'}</p>
         <div class="vid-toolbar">
-          <button class="btn-outline" id="btn-open-theater">⛶ ${bg ? 'ЦЯЛ ЕКРАН' : 'FULLSCREEN'}</button>
+          <button class="btn-outline" id="btn-open-theater">⛶ ${bg ? 'ВЛЕЗ В КЛИПА' : 'ENTER THE CLIP'}</button>
           <button class="btn-outline" id="btn-test-mp4">+ ${bg ? 'ТЕСТВАЙ .MP4' : 'LOAD .MP4'}</button>
         </div>
         <div class="vid-list">${cards}</div>
         <div class="dr-note">${bg
-          ? '14 проекта · вертикални Reels и широки YouTube кадри. Натисни клип, за да го пуснеш на екрана.'
-          : '14 projects · vertical Reels and widescreen YouTube films. Press a clip to play it on the screen.'}</div>
+          ? '14 проекта · вертикални Reels и широки YouTube кадри. Клипът отваря собствена стая.'
+          : '14 projects · vertical Reels and widescreen YouTube films. A clip opens its own room.'}</div>
         <button class="btn-full" data-jump="slate">${bg ? 'ДА ОБСЪДИМ ИДЕЯТА ТИ →' : 'DISCUSS YOUR IDEA →'}</button>
       `;
 
       dom.drawerContent.querySelectorAll('[data-vidx]').forEach((el) => {
         el.addEventListener('click', () => {
-          loadVideoIntoPlayers(Number(el.dataset.vidx));
-          sfx.tick(460 + activeVideoIdx * 35);
+          activeVideoIdx = Number(el.dataset.vidx);
+          videoArmed = true;
+          sfx.tick(460 + activeVideoIdx * 18);
           renderDrawer('screen');
         });
       });
@@ -963,10 +984,10 @@
       const px = m.x * w;
       const py = m.y * h;
       const color = theme === 'amber'
-        ? `rgba(255, 196, 120, ${m.a})`
+        ? `rgba(255, 196, 140, ${m.a * 0.62})`
         : theme === 'cinema'
-          ? `rgba(220, 230, 255, ${m.a * 0.45})`
-          : (m.r > 1.6 ? `rgba(255, 70, 140, ${m.a})` : `rgba(80, 220, 255, ${m.a})`);
+          ? `rgba(245, 246, 250, ${m.a * 0.28})`
+          : (m.r > 1.8 ? `rgba(255, 90, 44, ${m.a * 0.7})` : `rgba(255, 228, 196, ${m.a * 0.4})`);
       portalCtx.fillStyle = color;
       portalCtx.beginPath();
       portalCtx.arc(px, py, m.r, 0, Math.PI * 2);
@@ -997,13 +1018,29 @@
   dom.btnBackRoom.addEventListener('click', () => goToStation('center'));
 
   document.querySelectorAll('[data-station]').forEach((el) => {
-    el.addEventListener('click', () => goToStation(el.dataset.station));
+    el.addEventListener('click', () => {
+      const id = el.dataset.station;
+      if (id === 'screen' && currentStation === 'screen' && entered && portal.phase === 'idle' && el.classList.contains('hs-screen')) {
+        if (videoArmed) openPortal(activeVideoIdx);
+        return;
+      }
+      goToStation(id);
+    });
   });
 
-  dom.wallScreen.addEventListener('click', () => {
+  function enterArmedVideo() {
     if (!entered || portal.phase !== 'idle') return;
-    if (currentStation === 'screen') openPortal(activeVideoIdx);
-    else goToStation('screen');
+    if (!videoArmed) {
+      if (currentStation !== 'screen') goToStation('screen');
+      return;
+    }
+    if (currentStation !== 'screen') goToStation('screen');
+    openPortal(activeVideoIdx);
+  }
+  dom.wallScreen.addEventListener('click', enterArmedVideo);
+  dom.mspWrap.addEventListener('click', (e) => {
+    if (e.target.closest('#msp-expand')) return;
+    enterArmedVideo();
   });
 
   window.addEventListener('mousemove', (e) => {
@@ -1176,10 +1213,10 @@
       `translate3d(calc(-50% + ${finalTxPx.toFixed(1)}px), calc(-50% + ${finalTyPx.toFixed(1)}px), 0) scale(${cam.cur.scale.toFixed(4)}) rotateX(${finalRx.toFixed(2)}deg) rotateY(${finalRy.toFixed(2)}deg)`;
 
     if (dom.wallMp4.classList.contains('hidden') && dom.wallYtSlot.classList.contains('hidden')) {
-      drawReelCanvas(wallCtx, dom.wallIdleCanvas.width, dom.wallIdleCanvas.height, t);
+      (videoArmed ? drawScreenPrompt : drawReelCanvas)(wallCtx, dom.wallIdleCanvas.width, dom.wallIdleCanvas.height, t);
     }
     if (!dom.mspWrap.classList.contains('hidden') && dom.mspMp4.classList.contains('hidden') && dom.mspYtSlot.classList.contains('hidden')) {
-      drawReelCanvas(mspCtx, dom.mspIdleCanvas.width, dom.mspIdleCanvas.height, t);
+      (videoArmed ? drawScreenPrompt : drawReelCanvas)(mspCtx, dom.mspIdleCanvas.width, dom.mspIdleCanvas.height, t);
     }
     drawAtmosphere();
     if (portal.phase === 'inside') drawPortalAtmo(t);
